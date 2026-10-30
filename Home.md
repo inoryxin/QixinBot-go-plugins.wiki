@@ -1,17 +1,29 @@
-# QixinBot 插件仓库 Wiki
+> [!IMPORTANT]
+> **文档已迁移至官网**：http://10.0.0.123:8090 —— 本 Wiki 不再更新。
+> 官网仓库：[QixinBot-website](http://10.0.0.140:30008/inoryxin/QixinBot-website)，
+> 文档改动请提 PR 到 `docs/` 目录。以下内容仅作存档。
 
-配套仓库：[QixinBot-go-plugins](https://github.com/inoryxin/QixinBot-go-plugins)（源码 + 签名 `.anzu` 包）。
+# QixinBot 文档中心
 
-**每个插件的说明文档在各自目录里**（`src/<插件>/README.md`），不在 Wiki。
+![QixinBot](/inoryxin/QixinBot-go/raw/branch/main/branding/logo-128.png)
 
-本 Wiki 收录仓库主 README 之外的平台文档：
+开箱即用的 OneBot 11 机器人框架：Go 宿主 + 多语言插件子进程，WebUI 控制台，
+签名插件包，共享运行时宿主（cohost）。
 
-- [PC 管家](PC)——一台 PC 一个管家的部署与使用
-- [PC 管家交接](PC-HANDOFF)
-- [SnowLuma 协议端](SNOWLUMA)——OneBot 11 协议端配置
+## 🚀 我要部署（使用者）
 
-其他入口：
+→ [怎么部署 QixinBot](部署)：下载解压、改配置、启动、装插件，15 分钟上线。
+部署完成后的日常运维看 [运维参考](运维参考)；出问题看里面的「排错」。
 
-- 官网插件商店：http://10.0.0.123:8090/plugins
-- 插件收录申请：https://github.com/inoryxin/QixinBot-go-plugins/issues/new?template=plugin-submission.yml
-- 插件开发手册：http://10.0.0.123:8090/guide/plugin-manual.html
+## 🧩 我要开发插件
+
+→ [插件开发：快速开始](插件开发-快速开始)：环境准备 → 三步生成骨架 → 本地假 QQ 群里调试 → 发布。
+细节查 [插件开发手册](插件开发手册)（完整参考）和方法签名 [API](API)。
+
+## 框架基本
+
+- **宿主**：Go 单二进制，管连接、权限、分发、WebUI
+- **插件**：任意语言的独立子进程（Node/Python/…），和宿主走 stdio JSON-RPC；崩溃自动重启，互相不影响
+- **插件包**：`.anzu`（ed25519 签名，丢进 `plugins/` 热加载）
+- **控制台**：概览 / 连接 / 权限 / 插件 / 共享池 / 依赖 / 指令 / 聊天 / 审计 / 日志
+- **省内存**：纯 JS 插件可进共享池共用一个 Node 进程（28 插件 1.0GB → ~430MB）
